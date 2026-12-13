@@ -3,9 +3,11 @@
 {
   programs.git = {
     enable = true;
-    userName = "nicklas";
-    userEmail = "nicklas.m.persson@gmail.com";
-    extraConfig = {
+    settings = {
+      user = {
+        name = "nicklas";
+        email = "nicklas.m.persson@gmail.com";
+      };
       alias = {
         ll = ''
           log --pretty=format:"%C(yellow)%h%Cred%d\ %Creset%s%Cblue\ [%cn]" --decorate --numstat'';
@@ -14,7 +16,7 @@
         lb =
           "for-each-ref --sort=-committerdate refs/heads --format='%(committerdate:relative) %09 %(committerdate:short) %09 %(refname:short)'";
       };
-      core = { editor = "vim"; };
+      core.editor = "vim";
     };
   };
 }

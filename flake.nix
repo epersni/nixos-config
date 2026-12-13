@@ -2,31 +2,39 @@
   description = "My NixOS + Home Manager configurations";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.05";
-    home-manager.url = "github:nix-community/home-manager/release-24.05";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    nixpkgs-desktop.url = "github:NixOS/nixpkgs/nixos-24.05";
+    nixpkgs-26_11.url = "github:NixOS/nixpkgs/nixos-26.11";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs-26_11";
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }:
+  outputs = { self, nixpkgs-desktop, nixpkgs-26_11, home-manager, ... }:
     let
       system = "x86_64-linux";
-      pkgs = import nixpkgs { inherit system; };
+      mkHomeConfiguration = hostModule:
+        home-manager.lib.homeManagerConfiguration {
+          pkgs = import nixpkgs-26_11 { inherit system; };
+          modules = [ hostModule ];
+        };
     in {
       nixosConfigurations = {
-        desktop = nixpkgs.lib.nixosSystem {
+        desktop = nixpkgs-desktop.lib.nixosSystem {
           inherit system;
           modules = [
             ./hosts/desktop/configuration.nix
-            ./hosts/desktop/hardware-configuration.nix
+          ];
+        };
+        thinkpad = nixpkgs-26_11.lib.nixosSystem {
+          inherit system;
+          modules = [
+            ./hosts/thinkpad/configuration.nix
           ];
         };
       };
 
       homeConfigurations = {
-        "nicklas@desktop" = home-manager.lib.homeManagerConfiguration {
-          pkgs = pkgs;
-          modules = [ (import ./home/nicklas/home.nix) ];
-        };
+        "nicklas@desktop" = mkHomeConfiguration ./home/profiles/desktop.nix;
+        "nicklas@thinkpad" = mkHomeConfiguration ./home/profiles/thinkpad.nix;
       };
     };
 }

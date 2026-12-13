@@ -1,6 +1,7 @@
 { config, pkgs, ... }:
 
 {
+  home.packages = [ pkgs.screen ];
   home.file = {
     ".screenrc".text = ''
       caption always # activates window caption

@@ -1,0 +1,34 @@
+{ ... }:
+
+{
+  imports = [
+    ../modules/common.nix
+    ../modules/xmonad.nix
+  ];
+
+  home.username = "nicklas";
+  home.homeDirectory = "/home/nicklas";
+  home.stateVersion = "24.05";
+
+  home.file.".xmonad/xmobarrc".text = ''
+    Config { font = "-*-Fixed-Bold-R-Normal-*-13-*-*-*-*-*-*-*"
+        , borderColor = "black"
+        , border = TopB
+        , bgColor = "black"
+        , fgColor = "grey"
+        , position = TopW L 100
+        , commands = [  Run Cpu ["-L","3","-H","50","--normal","green","--high","red"] 10
+                        , Run Memory ["-t","Mem: <usedratio>%"] 10
+                        , Run Swap [] 10
+                        , Run DiskU [("/", "root: <used>(<size>)")] ["-L", "20", "-H", "50", "-m", "1", "-p", "3"] 20
+                        , Run Com "uname" ["-s","-r"] "" 36000
+                        , Run Date "%a %b %_d %Y %H:%M:%S" "date" 10
+                        , Run StdinReader
+                        ]
+        , sepChar = "%"
+        , alignSep = "}{"
+        , template = "%StdinReader% | %cpu% | %memory%, %swap% | %disku% }{<fc=#ee9a00>%date%</fc> | %uname% "
+        , lowerOnStart = True
+      }
+  '';
+}

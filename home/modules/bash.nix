@@ -7,6 +7,7 @@
     npaste = "xclip -selection clipboard -o";
     prettyjson = "python -m json.tool";
   };
+  home.packages = [ pkgs.xclip ];
   programs.bash.historyControl = [ "ignoredups" "erasedups" ];
   programs.bash.sessionVariables = { MANWIDTH = 80; };
 }
