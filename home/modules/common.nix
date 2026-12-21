@@ -5,7 +5,8 @@
     ./bash.nix
     ./vim.nix
     ./git.nix
-    ./xresources.nix
+    # ./xresources.nix
+    ./terminal.nix
     ./screen.nix
     ./packages.nix
   ];

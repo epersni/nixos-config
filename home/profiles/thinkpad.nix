@@ -9,9 +9,13 @@
   home.username = "nicklas";
   home.homeDirectory = "/home/nicklas";
   home.stateVersion = "24.05";
+  home.sessionVariables = {
+    LC_CTYPE = "en_US.UTF-8";
+    XMODIFIERS = "@im=local";
+  };
 
-  home.file.".xmonad/xmobarrc".text = ''
-    Config { font = "-*-Fixed-Bold-R-Normal-*-13-*-*-*-*-*-*-*"
+  programs.xmonadConfig.xmobar = ''
+    Config { font = "xft:DejaVu Sans Mono:size=10"
         , borderColor = "black"
         , border = TopB
         , bgColor = "black"

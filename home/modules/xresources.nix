@@ -1,15 +1,10 @@
-{ config, pkgs, ... }:
+{ config, ... }:
 
 {
+  # Let Fontconfig find fonts installed in the Home Manager user profile.
+  fonts.fontconfig.enable = true;
+
   xresources.properties = {
-    "XTerm*faceName" = "DejaVu Sans Mono";
-    "XTerm*faceSize" = "10";
-    "xterm*loginshell" = "true";
-    "xterm*savelines" = "16384";
-    "xterm*charClass" = "33:48,36-47:48,58-59:48,61:48,63-64:48,95:48,126:48";
-    "xterm*rightScrollBar" = "false";
-    "xterm*ScrollBar" = "false";
-    "xterm*scrollTtyOutput" = "false";
     # dpi makes system font bigger
     "Xft.dpi" = "120";
     "*.foreground" = "#4a4543";
