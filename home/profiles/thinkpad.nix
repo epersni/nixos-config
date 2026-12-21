@@ -4,6 +4,7 @@
   imports = [
     ../modules/common.nix
     ../modules/xmonad.nix
+    ../modules/corsair_headset.nix
   ];
 
   home.username = "nicklas";
