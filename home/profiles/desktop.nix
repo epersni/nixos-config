@@ -2,9 +2,17 @@
 
 {
   imports = [
-    ../modules/common.nix
+    ../modules/bash.nix
+    ../modules/firefox.nix
+    ../modules/git.nix
+    ../modules/packages.nix
+    ../modules/screen.nix
+    ../modules/terminal.nix
+    ../modules/vim.nix
     ../modules/xmonad.nix
   ];
+
+  programs.home-manager.enable = true;
 
   home.username = "nicklas";
   home.homeDirectory = "/home/nicklas";
