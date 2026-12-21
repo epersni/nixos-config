@@ -9,6 +9,7 @@
     ./terminal.nix
     ./screen.nix
     ./packages.nix
+    ./firefox.nix
   ];
 
   programs.home-manager.enable = true;

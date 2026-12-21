@@ -9,6 +9,4 @@
     vlc
     wget
   ];
-
-  programs.firefox.enable = true;
 }
