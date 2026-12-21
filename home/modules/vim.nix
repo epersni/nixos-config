@@ -8,6 +8,11 @@
       background = "light";
       hidden = true;
       number = true;
+      expandtab = true;
+      ignorecase = true;
+      mouse = "a";
+      shiftwidth = 2;
+      tabstop = 2;
     };
     extraConfig = ''
       set colorcolumn=80
@@ -20,9 +25,6 @@
       set noswapfile
       set nobackup
       set smarttab
-      set shiftwidth=2
-      set tabstop=2
-      set expandtab
       set autoindent
       set smartindent
       set wrap
@@ -31,8 +33,7 @@
       set visualbell
       set t_vb=
       set laststatus=2
-      set mouse=a
-      set ignorecase
+      set ttymouse=sgr
       set hlsearch
       au FileType gitcommit set cc=72
       nnoremap <C-j> <C-w>j
