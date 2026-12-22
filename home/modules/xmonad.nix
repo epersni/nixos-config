@@ -20,6 +20,7 @@ in
           xmproc <- spawnPipe "${pkgs.xmobar}/bin/xmobar"
           xmonad $ docks $ def
             { terminal = "alacritty"
+            , startupHook = spawn "${pkgs.xorg.xsetroot}/bin/xsetroot -cursor_name left_ptr"
             , layoutHook = avoidStruts $ layoutHook def
             , logHook = dynamicLogWithPP xmobarPP
                 { ppOutput = hPutStrLn xmproc
