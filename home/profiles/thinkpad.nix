@@ -33,7 +33,6 @@
         , commands = [  Run Cpu ["-L","3","-H","50","--normal","green","--high","red"] 10
                         , Run Memory ["-t","Mem: <usedratio>%"] 10
                         , Run BatteryP ["BAT0"] ["-t","<acstatus> Battery: <leftbar> <left>%", "-L","20", "-H","80", "-l","red", "-n","yellow", "-h","green", "--", "-O", "Charging", "-o", ""] 10
-                        , Run Swap [] 10
                         , Run DiskU [("/", "root: <used>(<size>)")] ["-L", "20", "-H", "50", "-m", "1", "-p", "3"] 20
                         , Run Com "uname" ["-s","-r"] "" 36000
                         , Run Date "%a %b %_d %Y %H:%M:%S" "date" 10
@@ -41,7 +40,7 @@
                         ]
         , sepChar = "%"
         , alignSep = "}{"
-        , template = "%StdinReader% | %cpu% | %memory%, %swap% | %disku% | %battery% }{<fc=#ee9a00>%date%</fc> | %uname% "
+        , template = "%StdinReader% | %cpu% | %memory% | %disku% | %battery% }{<fc=#ee9a00>%date%</fc> | %uname% "
         , lowerOnStart = True
       }
   '';
