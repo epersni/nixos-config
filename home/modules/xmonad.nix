@@ -18,11 +18,9 @@ in
 
         main = do
           xmproc <- spawnPipe "${pkgs.xmobar}/bin/xmobar"
-          xmonad $ defaultConfig
-            { manageHook = manageDocks <+> manageHook defaultConfig
-            , terminal = "alacritty"
-            , layoutHook = avoidStruts $ layoutHook defaultConfig
-            , handleEventHook = handleEventHook defaultConfig <+> docksEventHook
+          xmonad $ docks $ def
+            { terminal = "alacritty"
+            , layoutHook = avoidStruts $ layoutHook def
             , logHook = dynamicLogWithPP xmobarPP
                 { ppOutput = hPutStrLn xmproc
                 , ppTitle = xmobarColor "green" "" . shorten 50
