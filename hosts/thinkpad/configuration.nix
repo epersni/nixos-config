@@ -8,6 +8,7 @@
   imports = [
     ./hardware-configuration.nix
     ../modules/common.nix
+    ../modules/network_printer.nix
     ../modules/xmonad.nix
   ];
 

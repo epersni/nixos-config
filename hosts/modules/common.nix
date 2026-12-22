@@ -13,7 +13,6 @@
   };
   console.keyMap = "sv-latin1";
 
-  services.printing.enable = true;
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;
