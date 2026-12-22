@@ -7,7 +7,11 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../modules/common.nix
+    ../modules/audio_pipewire.nix
+    ../modules/base_packages.nix
+    ../modules/locale_swedish.nix
+    ../modules/networking.nix
+    ../modules/nix.nix
     ../modules/xmonad.nix
   ];
   boot.loader.grub.enable = true;
