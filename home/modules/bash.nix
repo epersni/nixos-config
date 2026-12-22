@@ -12,6 +12,7 @@
   programs.bash.historyControl = [ "ignoredups" "erasedups" ];
   programs.bash.sessionVariables = { MANWIDTH = 80; };
   programs.bash.initExtra = ''
+    export PATH="$HOME/.local/bin:$PATH"
     PS1='\u@\h:\w\$ '
   '';
 }
